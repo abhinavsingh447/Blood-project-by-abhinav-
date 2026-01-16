@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood - Ultimate Class 7 Project</title>
+<style>
+/* Metallic Red Background */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #5c0000, #b22222, #7a0000); /* metallic red */
+  color: #FFD700; /* naked gold */
+  overflow-x: hidden;
+  padding: 50px 20px;
+  background-attachment: fixed;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 50px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+/* Section container */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Text boxes */
+.text-box {
+  background: rgba(80,0,0,0.3); /* semi-transparent dark red box */
+  padding: 22px 28px;
+  display: inline-block;
+  border-radius: 18px;
+  max-width: 70%;
+  position: relative;
+  cursor: pointer;
+  font-size: 1.3em;
+  line-height: 1.7em;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: transform 0.7s ease, opacity 0.7s ease, box-shadow 0.4s;
+  box-shadow: 0 0 18px rgba(255,0,0,0.4);
+  color: #FFD700; /* golden text */
+}
+
+/* Staggered left/right */
+.text-box:nth-child(odd) {align-self: flex-start; margin-left:5%;}
+.text-box:nth-child(even){align-self: flex-end; margin-right:5%;}
+
+/* Hover effect */
+.text-box:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255,215,0,0.7);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 1em;
+  color: rgba(255,230,102,0.9);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Animations */
+@keyframes slideFromBottom {
+  0% {opacity:0; transform: translateY(100px);}
+  100% {opacity:1; transform: translateY(0);}
+}
+@keyframes slideFromTop {
+  0% {opacity:0; transform: translateY(-100px);}
+  100% {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🩸 ALL ABOUT BLOOD</h1>
+  <p>Ultimate Interactive Class 7 Science Project</p>
+</header>
+
+<section>
+  <div class="text-box">🩸 Blood is the life-giving fluid of our body. It carries oxygen and nutrients 💧</div>
+  <div class="text-box">🔴 Red Blood Cells (RBC) carry oxygen throughout the body</div>
+  <div class="text-box">⚪ White Blood Cells (WBC) fight germs and protect us</div>
+  <div class="text-box">🟡 Platelets help stop bleeding and heal wounds</div>
+  <div class="text-box">💧 Plasma is the liquid part of blood</div>
+  <div class="text-box">🩸 Blood travels around 12,000 miles per day inside our body!</div>
+  <div class="text-box">🔴 Red blood cells live approximately 120 days</div>
+  <div class="text-box">🛡️ White blood cells constantly patrol the body for germs</div>
+  <div class="text-box">🩹 Platelets rush to any site of injury to clot blood</div>
+  <div class="text-box">💉 Blood groups: A, B, AB, O and their Rh factors</div>
+  <div class="text-box">❤️ Fun fact: Your heart pumps about 2,000 gallons of blood every day</div>
+  <div class="text-box">🌡️ Plasma carries proteins, hormones, and nutrients to all parts of the body</div>
+  <div class="text-box">💥 Blood makes up about 7–8% of your body weight</div>
+  <div class="text-box">🧬 WBC can live for days to years depending on type</div>
+  <div class="text-box">🩸 RBCs are shaped like donuts without a hole</div>
+  <div class="text-box">🔴 There are about 20–30 trillion red blood cells in your body</div>
+  <div class="text-box">💧 Plasma is 90% water and carries nutrients</div>
+  <div class="text-box">🧫 White blood cells increase when you are sick</div>
+  <div class="text-box">🩹 Platelets help repair blood vessels in seconds after injury</div>
+  <div class="text-box">🩸 Blood transports hormones throughout the body</div>
+  <div class="text-box">🔴 Extra red blood cells increase with high altitude exposure</div>
+  <div class="text-box">💥 Fun fact: Blood can carry both oxygen and carbon dioxide at the same time</div>
+</section>
+
+<footer>
+  Made by Ayush | Class 7 Science | 🩸🧬
+</footer>
+
+<script>
+// Scroll animation dynamic up/down
+let lastScrollTop = 0;
+const boxes = document.querySelectorAll('.text-box');
+
+window.addEventListener('scroll', () => {
+  let st = window.pageYOffset || document.documentElement.scrollTop;
+  boxes.forEach((box,i)=>{
+    const boxTop = box.getBoundingClientRect().top;
+    if(boxTop < window.innerHeight - 50 && boxTop > -50){
+      if(st > lastScrollTop){
+        // scrolling down → slide from bottom
+        box.style.animation = "slideFromBottom 0.8s forwards";
+      } else {
+        // scrolling up → slide from top
+        box.style.animation = "slideFromTop 0.8s forwards";
+      }
+      box.style.opacity = 1;
+    }
+  });
+  lastScrollTop = st <= 0 ? 0 : st;
+});
+</script>
+
+</body>
+</html>
